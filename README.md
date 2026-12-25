@@ -46,7 +46,7 @@ React · TypeScript · Vite · esbuild · Cloudflare Workers · D1/SQLite · Wor
 
 ## Login and public access
 
-Open the live app, register with a unique username and choose a password of at least 12 characters. Existing users may continue using their original private sign-in key and configure a username/password in Data Controls. Sessions are time-limited; saved account data is independent of the browser session. Public registration is open, and supported ordinary text chat does not require users to supply an API key. Availability and shared free usage are subject to operator and provider quotas.
+Open the live app, register with a unique username and choose a password of at least 12 characters. Existing users may continue using their original private sign-in key and configure a username/password in Data Controls. Sessions are time-limited; saved account data is independent of the browser session. Public registration is open, and supported ordinary text chat does not require users to supply an API key. The five-request per-account daily cap was removed in the 1.0 maintenance release. Users now share the available free pool, subject to its request/token budget, short-term rate limits, and actual provider quota. The app identifies daily allowance exhaustion separately from temporary rate limits.
 
 ## Reproduce locally
 
@@ -54,7 +54,7 @@ Download and extract the source ZIP. See the included README and architecture gu
 
 ## Release verification
 
-The shipped installability maintenance release passed 392 automated HTTP/handler checks (30 password, 31 managed-free and 331 public checks). Live checks confirmed the manifest, icons and service worker return successful public responses while account and owner endpoints reject unauthenticated requests. Separate earlier live QA verified ordinary text replies across chats. Automated fixtures are not a guarantee that every optional external provider is available.
+The shipped installability maintenance release passed 397 automated HTTP/handler checks (30 password, 36 managed-free and 331 public checks). Live checks confirmed the manifest, icons and service worker return successful public responses while account and owner endpoints reject unauthenticated requests. Separate earlier live QA verified ordinary text replies across chats. Automated fixtures are not a guarantee that every optional external provider is available.
 
 ## Source, privacy and licensing
 
