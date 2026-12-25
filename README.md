@@ -1,2 +1,63 @@
-# primex-ai-public
-PRIMEX AI 1.0 — public source release, AI chat, PrimeCode, PrimeWork and complete engineering documentation by PRIMEX Dev.
+<div align="center">
+
+# PRIMEX AI · 1.0
+
+**A unified AI workspace, developed by PRIMEX Dev.**
+
+Chat. Create. Code. Work.
+
+[Launch PRIMEX AI](https://primex-ai.chowdhurysayan2026.workers.dev/) · [Architecture & engineering](ARCHITECTURE.md) · [Source release](PRIMEX-AI-1.0-source.zip)
+
+</div>
+
+## The project
+
+PRIMEX AI began as an experiment in building a personal conversational AI and grew into a multi-workspace web application. Sayan Chowdhury, founder of PRIMEX Dev, directed the design and product decisions. This release combines an original React interface, an edge-hosted TypeScript backend, and a shared inference service.
+
+The objective is a simple experience: create an account, open a chat, choose Low, Medium or High, and send a message. Provider credentials and routing belong to the operator, not ordinary users.
+
+## What's in 1.0
+
+| Surface | Purpose |
+| --- | --- |
+| Chat | Conversational workspace, drafts, recents, temporary chat, personalization, Markdown and mathematical notation |
+| PrimeCode | Code editing, scoped changes, syntax checks, reviewed patches, and exports |
+| PrimeWork | Structured work, reviewed artifacts, schedules and document workflows |
+| Projects | Organize related conversations and files |
+| Settings | Appearance, personalization, memory and data controls |
+| Developer Console | Owner-only encrypted connection management, policy and usage |
+| Installable web app | Responsive PWA with manifest, icons, standalone display and network-only navigation |
+
+PrimeCode does not currently provide a general-purpose remote shell or fully autonomous background coding runner. PrimeWork's scheduled records are not a guarantee of unattended execution or push notification delivery. Broad web search, image understanding, PDF export and external model routes depend on the relevant capabilities, permissions and configuration; live end-to-end verification on the shared public route is limited to text chat.
+
+## How the release was built
+
+1. **Product architecture:** separated Chat, PrimeCode and PrimeWork; reduced clutter and made account-owned history, settings and projects explicit.
+2. **Frontend:** combined the original app with the Antigravity interface redesign; refined typography, iconography, dark/light/system themes, mobile composition, animations and keyboard behavior.
+3. **Backend:** implemented TypeScript request handlers, authenticated session boundaries, D1 persistence, migration-based schemas and structured API contracts.
+4. **Model routing:** introduced provider adapters, bounded usage accounting, retryable pre-output fallback and a fixed-cost, shared managed route. External credentials cannot become active without operator policy approval.
+5. **Authentication:** added account-specific usernames and passwords, retained legacy access for existing users, and restricted developer controls to the designated owner.
+6. **Debugging:** isolated handlers and synthetic model responses; tested database migrations, authorization, quota behavior, interrupted sends and new-chat access; resolved incorrect names, recent-chat mutations, retry and timeout behavior, mobile keyboard focus and installability.
+7. **Deployment:** bundled the UI and server into a Cloudflare Worker, preserved persistent D1 records and verified public and protected routes.
+
+## Technical stack
+
+React · TypeScript · Vite · esbuild · Cloudflare Workers · D1/SQLite · Workers AI · Web Crypto · KaTeX · CodeMirror · Vitest · Playwright
+
+## Login and public access
+
+Open the live app, register with a unique username and choose a password of at least 12 characters. Existing users may continue using their original private sign-in key and configure a username/password in Data Controls. Sessions are time-limited; saved account data is independent of the browser session. Public registration is open, and supported ordinary text chat does not require users to supply an API key. Availability and shared free usage are subject to operator and provider quotas.
+
+## Reproduce locally
+
+Download and extract the source ZIP. See the included README and architecture guide. Use a current Node runtime, install locked dependencies with `npm ci`, then run the documented checks. Deployment requires your own Cloudflare account, database, model eligibility and secret configuration. Never copy production identifiers or credentials from someone else's environment.
+
+## Release verification
+
+The shipped installability maintenance release passed 392 automated HTTP/handler checks (30 password, 31 managed-free and 331 public checks). Live checks confirmed the manifest, icons and service worker return successful public responses while account and owner endpoints reject unauthenticated requests. Separate earlier live QA verified ordinary text replies across chats. Automated fixtures are not a guarantee that every optional external provider is available.
+
+## Source, privacy and licensing
+
+This is a public, sanitized source snapshot of PRIMEX AI 1.0, excluding deployment-specific metadata, real secrets, user records, databases, and private development history. The downloadable archive contains source code, schema migrations, tests, example configuration and dependency notices. The original package declares UNLICENSED; public visibility is not an open-source license grant. Third-party notices are included in the source.
+
+**PRIMEX AI is developed by PRIMEX Dev.**
