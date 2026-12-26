@@ -61,3 +61,11 @@ The release checks reproduce handler behavior with synthetic test fixtures. Brow
 
 The source publication intentionally excludes production keys, live database contents, deployment identifiers and private connector binding metadata. Personalization and Memory are account-controlled. External provider data handling and billing must be reviewed before activation. Rate limits and protective safeguards remain in force. No unlimited or unrestricted model access is promised. Report security issues privately to the maintainer rather than publishing credentials, account records or exploit details.
 
+
+## December 26 continuity maintenance
+
+The newest saved conversation exchange retains both the user request and visible interrupted assistant response, with an explicit incomplete marker. Oversized recent exchanges preserve bounded excerpts rather than losing the entire turn. An explicit Continue action uses ordinary-chat recipient authorization and does not overwrite a draft. The managed route caps Low at 1,536, Medium at 1,792, and High at 2,048 output tokens within its existing reservation. Output-length termination is an individual incomplete response, not a provider outage. Opt-in recall can select relevant short excerpts from longer eligible saved user messages in the same project; sensitive, special-context and cross-account content remain excluded.
+
+Developer Console navigation is same-window; console rendering no longer requires its own dynamic import. Expired-session and access-denied pages provide recovery text and preserve HTTP 401/403, owner API checks, and network-only service-worker navigation. No database migration, provider activation, or quota increase was needed.
+
+Verification: 420 HTTP fixture checks, 15 targeted unit tests, typecheck, and dedicated console PWA regression. A live disposable-account test reproduced a length-terminated partial answer and verified that the next same-chat answer correctly recalled the original fictional project name. The test account was erased. Physical Android PWA behavior was not tested on a phone.

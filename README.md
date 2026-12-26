@@ -42,7 +42,7 @@ PrimeCode does not currently provide a general-purpose remote shell or fully aut
 
 ## Remember Across Chats
 
-Enable Memory and History Recall in Settings to reuse relevant short previous user messages from the same project and curated global memories on ordinary sends. Retrieval is account-scoped, bounded and relevance-based, not unlimited context. Temporary chat, attached/special-context messages, other projects’ chats and sensitive identifiers are excluded. Disable recall or memory at any time; existing chats remain until deleted.
+Enable Memory and History Recall in Settings to reuse relevant excerpts from previous user messages (including longer saved messages) from the same project and curated global memories on ordinary sends. Retrieval is account-scoped, bounded and relevance-based, not unlimited context. Temporary chat, attached/special-context messages, other projects’ chats and sensitive identifiers are excluded. Disable recall or memory at any time; existing chats remain until deleted. Same-chat history is independent of optional cross-chat recall: the latest interrupted reply and its preceding request are retained in the model context with an explicit incomplete-answer marker. A Continue action resumes a partial ordinary answer; long exchanges may be shortened to fit the context budget.
 
 ## Technical stack
 
@@ -58,7 +58,7 @@ Download and extract the source ZIP. See the included README and architecture gu
 
 ## Release verification
 
-The shipped installability maintenance release passed 418 automated HTTP/handler checks (30 password, 57 managed-free and 331 public checks) plus 11 focused unit tests. Live checks confirmed the manifest, icons and service worker return successful public responses while account and owner endpoints reject unauthenticated requests. Separate earlier live QA verified ordinary text replies across chats. Automated fixtures are not a guarantee that every optional external provider is available.
+The December 26 continuity maintenance release passed 420 automated HTTP/handler checks (30 password, 60 managed-free and 330 public), 15 focused unit tests, type checking, and a dedicated PWA console regression. The installed-app console now opens in the same window and has loading, retry and expired-session recovery, with owner-only authorization unchanged. Actual Android installation behavior still requires device verification. Low and Medium output caps are now 1,536 and 1,792 tokens, with High at 2,048 on the managed route; very long responses may still need Continue. Live checks confirmed the manifest, icons and service worker return successful public responses while account and owner endpoints reject unauthenticated requests. A separate live disposable-account test reproduced an output-length interruption, verified the preceding request and partial reply were retained, and received the correct fictional project name on the follow-up. Earlier live QA also verified opt-in recall across chats. Automated fixtures are not a guarantee that every optional external provider is available.
 
 ## Source, privacy and licensing
 
