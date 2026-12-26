@@ -69,3 +69,7 @@ This is a public, sanitized source snapshot of PRIMEX AI 1.0, excluding deployme
 ## Scheduled reminders and remembered devices
 
 PrimeWork understands prompts such as “Can you ping on me when the time turns 8:20 pm IST?” if that time is in the future, or “Remind me to revise in 5 minutes”. Confirm the displayed time. To receive a device alert while the app is closed, choose Settings → Data Controls → Reminder notifications → Enable device notifications and grant browser permission. A generic alert keeps reminder text private. A one-minute scheduled Worker, bounded retries and explicit session revocation are included; physical-device receipt requires a live opt-in test. Delivery can be delayed by connectivity, the operating system and free hosting limits. See the included docs/PUSH_NOTIFICATIONS.md. The dedicated push and public-Worker integration fixtures passed.
+
+### Timed personal messages in Chat
+
+The updated normal Chat and PrimeWork Auto recognize local timed self-messages such as “Send me hello today on 8:52 PM as of Indian time” and “Send me hello in 5 minutes”. They open the schedule preview directly without an AI model call. Confirm & save, and enable device notifications on the card when desired. Past times are rejected explicitly; Temporary Chat cannot save reminders. Push is permission-based and best effort, with private reminder text available in-app.
