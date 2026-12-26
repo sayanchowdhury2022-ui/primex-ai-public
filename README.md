@@ -46,7 +46,7 @@ React · TypeScript · Vite · esbuild · Cloudflare Workers · D1/SQLite · Wor
 
 ## Login and public access
 
-Open the live app, register with a unique username and choose a password of at least 12 characters. Existing users may continue using their original private sign-in key and configure a username/password in Data Controls. Sessions are time-limited; saved account data is independent of the browser session. Public registration is open, and supported ordinary text chat does not require users to supply an API key. The five-request per-account daily cap was removed in the 1.0 maintenance release. Users now share the available free pool, subject to its request/token budget, short-term rate limits, and actual provider quota. The app identifies daily allowance exhaustion separately from temporary rate limits.
+Open the live app, register with a unique username and choose a password of at least 12 characters. Existing users may continue using their original private sign-in key and configure a username/password in Data Controls. Sessions are time-limited; saved account data is independent of the browser session. Public registration is open, and supported ordinary text chat does not require users to supply an API key. New users see an inline notice and choose Send & agree with their first message; subsequent ordinary sends need no separate Chat Privacy approval while the recipient authorization remains valid. The five-request per-account daily cap was removed in the 1.0 maintenance release. Users now share the available free pool, subject to its request/token budget, short-term rate limits, and actual provider quota. The app identifies daily allowance exhaustion separately from temporary rate limits.
 
 ## Reproduce locally
 

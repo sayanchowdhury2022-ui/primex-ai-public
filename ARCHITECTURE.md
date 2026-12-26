@@ -22,7 +22,7 @@ The Vite-built React and TypeScript interface separates the conversation, compos
 
 ## Authentication
 
-Public registration supports usernames and password verification. Passwords are stored as salted, HMAC-peppered PBKDF2 verifiers rather than plaintext; the secret pepper resides in hosting secret storage. Legacy private sign-in keys remain supported. Session cookies are scoped to the HTTPS application; authentication, origin checks and account authorization happen server-side. The developer console requires the designated owner subject; a browser UI toggle cannot grant access. Account data, sessions and provider credentials are distinct entities.
+Public registration supports usernames and password verification. Passwords are stored as salted, HMAC-peppered PBKDF2 verifiers rather than plaintext; the secret pepper resides in hosting secret storage. Legacy private sign-in keys remain supported. Session cookies are scoped to the HTTPS application; authentication, origin checks and account authorization happen server-side. The first explicit Send & agree action records public terms and exact recipient authorization before inference; existing approvals persist, while changed recipients require a new acknowledgment and special contexts retain review. The developer console requires the designated owner subject; a browser UI toggle cannot grant access. Account data, sessions and provider credentials are distinct entities.
 
 ## Backend and persistence
 
