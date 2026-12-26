@@ -24,7 +24,7 @@ The objective is a simple experience: create an account, open a chat, choose Low
 | PrimeCode | Code editing, scoped changes, syntax checks, reviewed patches, and exports |
 | PrimeWork | Structured work, reviewed artifacts, schedules and document workflows |
 | Projects | Organize related conversations and files |
-| Settings | Appearance, personalization, memory and data controls |
+| Settings | Appearance, personalization, opt-in cross-chat memory and data controls |
 | Developer Console | Owner-only encrypted connection management, policy and usage |
 | Installable web app | Responsive PWA with manifest, icons, standalone display and network-only navigation |
 
@@ -40,13 +40,17 @@ PrimeCode does not currently provide a general-purpose remote shell or fully aut
 6. **Debugging:** isolated handlers and synthetic model responses; tested database migrations, authorization, quota behavior, interrupted sends and new-chat access; resolved incorrect names, recent-chat mutations, retry and timeout behavior, mobile keyboard focus and installability.
 7. **Deployment:** bundled the UI and server into a Cloudflare Worker, preserved persistent D1 records and verified public and protected routes.
 
+## Remember Across Chats
+
+Enable Memory and History Recall in Settings to reuse relevant short previous user messages from the same project and curated global memories on ordinary sends. Retrieval is account-scoped, bounded and relevance-based, not unlimited context. Temporary chat, attached/special-context messages, other projects’ chats and sensitive identifiers are excluded. Disable recall or memory at any time; existing chats remain until deleted.
+
 ## Technical stack
 
 React · TypeScript · Vite · esbuild · Cloudflare Workers · D1/SQLite · Workers AI · Web Crypto · KaTeX · CodeMirror · Vitest · Playwright
 
 ## Login and public access
 
-Open the live app, register with a unique username and choose a password of at least 12 characters. Existing users may continue using their original private sign-in key and configure a username/password in Data Controls. Sessions are time-limited; saved account data is independent of the browser session. Public registration is open, and supported ordinary text chat does not require users to supply an API key. New users see an inline notice and choose Send & agree with their first message; subsequent ordinary sends need no separate Chat Privacy approval while the recipient authorization remains valid. The five-request per-account daily cap was removed in the 1.0 maintenance release. Users now share the available free pool, subject to its request/token budget, short-term rate limits, and actual provider quota. The app identifies daily allowance exhaustion separately from temporary rate limits.
+Open the live app, register with a unique username and choose a password of at least 12 characters. Existing users may continue using their original private sign-in key and configure a username/password in Data Controls. Sessions are time-limited; saved account data is independent of the browser session. Public registration is open, and supported ordinary text chat does not require users to supply an API key. New users see an inline notice and choose Send & agree with their first message; subsequent ordinary sends need no separate Chat Privacy approval while the recipient authorization remains valid. The five-request per-account daily cap was removed in the 1.0 maintenance release. Users now share the available free pool, subject to its request/token budget, short-term rate limits, and actual provider quota. The app identifies daily allowance exhaustion separately from temporary rate limits and expected response-length termination. Individual interrupted Cloudflare streams no longer disable the service for everyone.
 
 ## Reproduce locally
 
@@ -54,7 +58,7 @@ Download and extract the source ZIP. See the included README and architecture gu
 
 ## Release verification
 
-The shipped installability maintenance release passed 397 automated HTTP/handler checks (30 password, 36 managed-free and 331 public checks). Live checks confirmed the manifest, icons and service worker return successful public responses while account and owner endpoints reject unauthenticated requests. Separate earlier live QA verified ordinary text replies across chats. Automated fixtures are not a guarantee that every optional external provider is available.
+The shipped installability maintenance release passed 418 automated HTTP/handler checks (30 password, 57 managed-free and 331 public checks) plus 11 focused unit tests. Live checks confirmed the manifest, icons and service worker return successful public responses while account and owner endpoints reject unauthenticated requests. Separate earlier live QA verified ordinary text replies across chats. Automated fixtures are not a guarantee that every optional external provider is available.
 
 ## Source, privacy and licensing
 
