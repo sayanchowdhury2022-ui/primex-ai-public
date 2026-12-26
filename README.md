@@ -54,7 +54,7 @@ Open the live app, register with a unique username and choose a password of at l
 
 ## Reproduce locally
 
-Download and extract the source ZIP. See the included README and architecture guide. Use a current Node runtime, install locked dependencies with `npm ci`, then run the documented checks. Deployment requires your own Cloudflare account, database, model eligibility and secret configuration. Never copy production identifiers or credentials from someone else's environment.
+Download and extract the source ZIP. Read [AGENTS.md](AGENTS.md) for coding-agent instructions, then the included README and architecture guide; the archive contains the complete source tree and automated tests. Use a current Node runtime, install locked dependencies with `npm ci`, then run the documented checks. Deployment requires your own Cloudflare account, database, model eligibility and secret configuration. Never copy production identifiers or credentials from someone else's environment.
 
 ## Release verification
 
